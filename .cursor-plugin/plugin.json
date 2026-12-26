@@ -1,0 +1,11 @@
+{
+  "name": "solodot",
+  "displayName": "solodot",
+  "version": "1.1.0",
+  "description": "Audit public storefronts for shopping agents, read seller-reported prices and stock, and share evidence with the people responsible for fixes.",
+  "author": { "name": "solodot", "url": "https://www.solodot.io/" },
+  "homepage": "https://www.solodot.io/",
+  "repository": "https://github.com/ozgureyilmaz/solodot-mcp",
+  "logo": "assets/orb.png",
+  "keywords": ["commerce", "shopping", "storefront", "product data", "structured data", "MCP"]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "solodot": {
+      "url": "https://www.solodot.io/api/mcp/seller"
+    }
+  }
+}
