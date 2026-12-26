@@ -26,3 +26,9 @@ Ask for the public HTTPS page or the existing report link if missing. A storefro
 Check isError before interpreting the result. Use structuredContent. Include the original reportUrl for a saved check. Respect site refusals and retry delays. For an unavailable report ask whether the user wants a new one, explaining storage first. Do not turn an error into a failing score.
 
 Separate observed gaps, review items and unknowns. Mention partial coverage. One page cannot establish placement in search, a recommendation, checkout completion, current inventory or sales.
+
+## Verify limits before reporting a match
+
+For a buyer constraint, identify the unit, period, total, separate caps and when the clock starts. Compare per-day limits by day, and shared allowances against the sum of all uses. If a seller only says sharing is permitted, report the missing quantity. Do not assume the entire quota can be shared. State any shortfall. A fictional example can illustrate suitability but cannot be bought or activated.
+
+For an audit, give the three most consequential findings first when the evidence supports them. For each finding, explain the observed detail, the impact on the buyer's task, the suggested owner, one concrete repair and how to retest it. Keep missing product markup distinct from an absent solodot record. If comparing two reports, confirm the variant, market, currency and observation times agree. Identical cached reports cannot prove a repair.

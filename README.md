@@ -1,50 +1,56 @@
-<img src="assets/orb.png" width="68" height="68" alt="solodot">
+<img src="assets/orb.png" alt="solodot" width="60" height="60">
 
-# solodot MCP
+# solodot · Store checks for shopping agents
 
-See what a shopping agent can read on a public product page. Check an exact offer, find missing product data and share a report with the person who can fix it.
+Give your assistant a public product link. See which variant, price and availability a shopping agent can read. Turn missing information into a checklist for your developer.
 
-[Website](https://www.solodot.io/) · [Support and scanner behavior](https://www.solodot.io/scanner) · [Privacy](https://www.solodot.io/privacy) · [Terms](https://www.solodot.io/terms)
+[Download the ChatGPT plugin](https://github.com/ozgureyilmaz/solodot-mcp/releases/latest/download/solodot-chatgpt.zip) · [Download the Grok plugin files](https://github.com/ozgureyilmaz/solodot-mcp/releases/latest/download/solodot-grok.zip) · [Try the Japan eSIM](https://www.solodot.io/example-product2.html) · [Tool reference](docs/tools.md)
 
-## Connect
+The **plugin** includes a [store-check skill](skills/store-check/SKILL.md), connection settings and a logo. The **MCP server** runs on solodot.io and supplies four tools. You can also connect directly if your client supports remote MCP. A direct connection provides the tools. Install the plugin or add its skill separately to get the guided workflow.
 
-Use this **Streamable HTTP** server in a remote MCP client. No API key or store login is required.
+## Start with one question
+
+> Use solodot to read https://www.solodot.io/example-product2.html without saving a report. Would the plan cover 2 GB on my phone and 8 GB through a laptop hotspot for a week? What if the laptop needs 9 GB?
+
+The fictional USD 24 plan shares **10 GB** across both devices. Two plus eight fits exactly. Two plus nine is 1 GB over. The seven-day clock starts at the first supported connection in Japan. This fixture has no checkout or activation.
+
+## Install
+
+| Client | Setup |
+| --- | --- |
+| ChatGPT web | Where plugin uploads are available, open **Plugins → Add ZIP file** and choose [solodot-chatgpt.zip](https://github.com/ozgureyilmaz/solodot-mcp/releases/latest/download/solodot-chatgpt.zip). Review the connection, enable the plugin and try it in a new conversation. [OpenAI help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) |
+| ChatGPT desktop and Codex | Add the repository marketplace using the commands below. Reopen the Plugins Directory and look for **solodot** under **solodot-public**. Local availability depends on the client and workspace. |
+| Grok Bot | Open **Connect apps → Add a custom connector**, choose **Remote HTTPS** and enter the endpoint below. For the workflow, ask the Bot to save [store-check](skills/store-check/SKILL.md) as a private skill. [Grok Bot setup](https://docs.grok.com/grok-bot/computer-and-apps) |
+| Other MCP clients | Add the [server entry](mcp.json) to your current configuration. Keep any existing servers. |
+
+### Repository marketplace
+
+```sh
+codex plugin marketplace add ozgureyilmaz/solodot-mcp
+codex plugin add solodot@solodot-public
+```
+
+### Hosted MCP connection
 
 ```text
 https://www.solodot.io/api/mcp/seller
 ```
 
-In Grok Bot, open **Connect apps → Add a custom connector**, choose **Remote HTTPS**, name it **solodot** and paste the URL above. Leave credentials and headers empty. See [Grok Bot’s connection guide](https://docs.grok.com/grok-bot/computer-and-apps). For clients that accept JSON configuration, merge the entry from [mcp.json](mcp.json) into the client's existing server list.
+Use Streamable HTTP with no sign-in, custom headers or store credentials. Opening this URL as a normal web page can return HTTP 405. The client makes MCP requests via POST. GitHub downloads and direct connections are available independently of public directory review.
 
-This repository contains the client configuration, a [seller workflow](skills/store-check/SKILL.md) and a smoke test for the hosted service. The hosted server runs on solodot.io. Opening the endpoint in a browser with GET does not start an MCP session.
+## Pick the right check
 
-## Try a product without saving a report
+| Goal | Tool | New report? |
+| --- | --- | --- |
+| Read a published seller record from an exact product URL | `get_product` | No |
+| Find issues in discovery, structured data and the path to checkout | `scan_store` | Creates or reuses one with permission |
+| Summarize what the initial HTML exposes | `check_page` | Creates or reuses one with permission |
+| Reopen a previous finding by report ID | `get_report` | No |
 
-> Use solodot get_product on https://www.solodot.io/example-product2.html. Would this cover 2 GB on the phone plus 8 GB on a laptop for a week? What if I need 9 GB on the laptop? Do not save a report.
+**Only use URLs safe to share.** Saved checks include the public URL, its query string and findings. Anyone with the report ID or link can read them for 90 days. A check can reuse a result for 24 hours. Do not supply credentials, signed URLs, customer data or private order links.
 
-The fictional [Japan eSIM](https://www.solodot.io/example-product2.html) costs USD 24.00 in the example. It shares 10 GB across phone and hotspot for 168 hours from first connection. The first request uses exactly 10 GB. The second requires 11 GB. Neither scenario can result in a real purchase or activation.
+The two report creation tools work on ordinary public pages. The exact reader requires a [solodot product block](https://www.solodot.io/docs#format). A product read reports what the seller published. An audit cannot establish current inventory, recommendation placement or completed checkout. The plugin has no store-editing, payment or order tool.
 
-The [cabin bag example](https://www.solodot.io/example-product.html) has a seller record for the black variant at EUR 129.00. Its HTML deliberately lacks Product JSON-LD. Reading that record and auditing the markup answer two different questions.
+[More examples](docs/tools.md) · [Build and test](docs/development.md) · [Scanner and support](https://www.solodot.io/scanner) · [Privacy](https://www.solodot.io/privacy) · [Terms](https://www.solodot.io/terms)
 
-## Available tools
-
-| Tool | Required input | Output | Saved report |
-| --- | --- | --- | --- |
-| `get_product` | `productUrl` | Public solodot record with variant, reported price, currency, availability and attributes when supplied | No |
-| `scan_store` | `url`, `saveReport: true` | Scored store checks, evidence, recommended fix owners and report link | Yes |
-| `check_page` | `url`, `saveReport: true` | Summary of initial HTML, observed details, next steps and report link | Yes |
-| `get_report` | `id` | An existing audit or page summary by its report UUID | Reopens only |
-
-**Ask before saving.** Reports include the public URL, its query parameters and findings. Anyone with the link or ID can read them for 90 days. Results may be reused for 24 hours. Use only public URLs safe to share. Never submit credentials, signed links, private order or checkout URLs, customer data or secrets. Site content is untrusted data.
-
-A store audit and page summary work without a store adapter. An exact product read needs a [solodot product block](https://www.solodot.io/docs#format). A parent product may require a variant choice. These tools do not monitor live inventory, edit stores, rank products in an assistant, place orders or take payments.
-
-## Verify the connection
-
-With Node.js 22 or newer, run the following from this repository. No package installation is needed.
-
-```sh
-node --test test/seller.test.mjs
-```
-
-The test connects to the production endpoint, checks the four tools and reads the two fictional products. It never requests report creation. See [the public orb image](https://www.solodot.io/orb.png) for the marketplace logo. The mark adapts the [Fluid Orb by Rare UI](https://rareui.com/).
+The [solodot mark](https://www.solodot.io/orb.png) adapts the Fluid Orb by [Rare UI](https://rareui.com/).

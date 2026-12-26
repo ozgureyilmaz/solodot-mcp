@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "solodot": {
+      "url": "https://www.solodot.io/api/mcp/seller",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

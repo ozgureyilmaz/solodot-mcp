@@ -1,0 +1,10 @@
+{
+  "name": "solodot-public",
+  "interface": { "displayName": "solodot" },
+  "plugins": [{
+    "name": "solodot",
+    "source": { "source": "local", "path": "./plugins/solodot" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Business & Operations"
+  }]
+}

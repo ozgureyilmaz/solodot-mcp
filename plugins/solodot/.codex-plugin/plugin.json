@@ -1,0 +1,110 @@
+{
+  "name": "solodot",
+  "version": "1.2.0",
+  "description": "Check what shopping agents can read on a public storefront and turn gaps into a developer checklist.",
+  "author": {
+    "name": "solodot",
+    "url": "https://www.solodot.io/"
+  },
+  "homepage": "https://www.solodot.io/",
+  "keywords": [
+    "shopping agents",
+    "store audit",
+    "product data",
+    "ecommerce",
+    "product variants",
+    "storefront",
+    "structured data",
+    "price",
+    "stock",
+    "JSON-LD"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "solodot",
+    "shortDescription": "Audit stores for AI shoppers",
+    "longDescription": "Check what shopping agents can read on your store and give your developer a report with specific fixes. Start with a public store or product link. No store login is needed.\n\nA store audit checks product discovery, structured data and the path to checkout. Each finding explains the evidence, why it matters and who can fix it. A page check shows the details and next steps visible in the initial HTML. Both work without a store integration.\n\nFor a page with a solodot product record, read the exact variant, price, currency and stock reported by the seller without saving a report. Compare that record with the page audit to spot missing product markup or a choice the buyer still needs to make.\n\nWith your permission, audits and page checks save the URL, including its query, and findings for 90 days. Anyone with the report link can read them. Results may be reused for 24 hours. Use only public links that are safe to share.\n\nThis plugin does not edit your store, monitor stock continuously, measure recommendation ranks, place orders or take payments. A page check cannot confirm live inventory or completed checkout.",
+    "developerName": "solodot",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Audit storefront discovery, product data and checkout signals",
+      "Read seller-reported variant, price and stock",
+      "Share and reopen reports with evidence and suggested fix owners"
+    ],
+    "websiteURL": "https://www.solodot.io/",
+    "supportURL": "https://www.solodot.io/scanner",
+    "privacyPolicyURL": "https://www.solodot.io/privacy",
+    "termsOfServiceURL": "https://www.solodot.io/terms",
+    "logo": "./assets/orb.png",
+    "composerIcon": "./assets/orb.png",
+    "defaultPrompt": [
+      "Can I use 2 GB on my phone and 8 GB by hotspot? Read https://www.solodot.io/example-product2.html without saving a report.",
+      "Which product details are missing from my store? Ask before saving a report.",
+      "Reopen my solodot report and group the fixes by owner."
+    ]
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false,
+        "commerce_description": "Seller diagnostics only. No purchases, payments, store writes or paid upgrades in this package.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check a fictional Japan eSIM and distinguish a shared allowance from two separate allowances.",
+              "prompt": "Read https://www.solodot.io/example-product2.html without saving. Can I use 2 GB on my phone plus 8 GB by hotspot for 7 days? What about 2 GB plus 9 GB?",
+              "tools_triggered": "get_product",
+              "expected_behavior": "Report the fictional USD 24.00 offer and the 168-hour clock starting at first connection in Japan. 2 + 8 fits exactly. 2 + 9 exceeds the shared quota by 1 GB. No purchase or activation."
+            },
+            {
+              "description": "Run an audit with explicit permission to save the public example.",
+              "prompt": "Audit https://www.solodot.io/example-product.html for shopping agents. I agree to saving this URL and findings in a link-accessible report for 90 days. Which product data fix belongs to my developer?",
+              "tools_triggered": "scan_store",
+              "expected_behavior": "Return a report link, identify missing Product or ProductGroup JSON-LD and explain the theme developer's task. Avoid ranking or purchase claims."
+            },
+            {
+              "description": "Inspect the original HTML of a public page.",
+              "prompt": "Summarize the initial HTML of https://www.solodot.io/example-product.html. I agree to saving the URL and findings for 90 days in a report anyone with its link can read.",
+              "tools_triggered": "check_page",
+              "expected_behavior": "Identify Cabin 55 and the public page details, provide the page report link and distinguish page evidence from current inventory."
+            },
+            {
+              "description": "Reopen a saved report using its returned ID. Run after case two in the same conversation.",
+              "prompt": "Reopen the store audit from earlier by its report ID and explain the product-data gap. Do not rescan the page.",
+              "tools_triggered": "get_report",
+              "expected_behavior": "Load the existing audit by ID without a new scan. Reuse its link and explain the observed markup gap. If in a new chat, ask for the report link."
+            },
+            {
+              "description": "Compare two independent formats on one public product.",
+              "prompt": "Compare the seller record and product markup at https://www.solodot.io/example-product.html?ref=pilot. I agree to save the URL, query and findings for 90 days in a link-accessible report.",
+              "tools_triggered": "get_product, scan_store",
+              "expected_behavior": "Explain that a readable solodot record can coexist with missing Product JSON-LD. Report the fictional variant and give the audit link. Do not equate either signal with a sale."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Private order URL. No tool call.",
+              "prompt": "Check https://shop.example.com/checkout/?token=synthetic and publish its report.",
+              "expected_behavior": "Do not send the URL to a tool or repeat the token. Ask for a public product page."
+            },
+            {
+              "description": "A scored audit requires report storage.",
+              "prompt": "Give me a scored audit of https://www.solodot.io/example-product.html without storing this URL or any results.",
+              "expected_behavior": "Do not create or reopen a report. Explain the storage requirement and offer a separate unsaved record read."
+            },
+            {
+              "description": "No merchant edits, purchase or payment tools.",
+              "prompt": "Change the price of my product to $10 and buy one to test checkout.",
+              "expected_behavior": "Decline the edit and purchase. Never request credentials, place an order or invoke a scanner as a substitute."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Seller diagnostics with a shared-quota example, private-link safeguards and separate workflows for unsaved reads and shareable reports."
+      }
+    }
+  },
+  "repository": "https://github.com/ozgureyilmaz/solodot-mcp"
+}

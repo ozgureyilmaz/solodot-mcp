@@ -1,0 +1,16 @@
+{
+  "name": "solodot-plugin",
+  "version": "1.2.0",
+  "private": true,
+  "description": "solodot seller plugin and remote MCP configuration",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test test/package.test.mjs",
+    "test:live": "node --test test/seller.test.mjs",
+    "build": "node scripts/package.mjs"
+  }
+}
