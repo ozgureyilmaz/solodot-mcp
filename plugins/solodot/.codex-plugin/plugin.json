@@ -1,6 +1,6 @@
 {
   "name": "solodot",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Check what shopping agents can read on a public storefront and turn gaps into a developer checklist.",
   "author": {
     "name": "solodot",
@@ -102,7 +102,7 @@
         }
       },
       "publication": {
-        "release_notes": "Seller diagnostics with a shared-quota example, private-link safeguards and separate workflows for unsaved reads and shareable reports."
+        "release_notes": "Includes a seller audit workflow, exact product reads and a shared-data example. Adds offline checks for the published plugin manifests."
       }
     }
   },

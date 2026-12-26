@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Included the offline package test file in the source distribution. The 1.2.0 download bundles worked, but rebuilding them from the release tag required that missing file.
+
 ## 1.2.0
 
 - Added a ChatGPT and Codex plugin bundle and a GitHub marketplace alongside the Grok Bot integration.
